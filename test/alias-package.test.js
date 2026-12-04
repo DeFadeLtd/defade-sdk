@@ -22,7 +22,7 @@ test('the alias package stays in lockstep with the SDK', () => {
 });
 
 // `require('defade/bin/defade-mcp.js')` only resolves while the SDK's
-// exports map names that subpath — an exports map is a closed door, so
+// exports map names that subpath; an exports map is a closed door, so
 // dropping the entry would break `npx defade-mcp` with no other signal.
 test('the SDK exports the bin path the alias requires', () => {
   assert.strictEqual(root.exports['./bin/defade-mcp.js'], './bin/defade-mcp.js');
@@ -30,8 +30,8 @@ test('the SDK exports the bin path the alias requires', () => {
   assert.ok(root.files.includes('bin/defade-mcp.js'), 'and publishes it');
 });
 
-// End to end: run the alias bin the way npm would — its own directory, the
-// SDK resolvable as an installed dependency — and check a JSON-RPC round
+// End to end: run the alias bin the way npm would (its own directory, the
+// SDK resolvable as an installed dependency) and check a JSON-RPC round
 // trip comes back out of it.
 test('the alias bin boots the real proxy', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'defade-alias-'));

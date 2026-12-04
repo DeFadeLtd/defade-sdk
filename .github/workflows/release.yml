@@ -64,7 +64,7 @@ jobs:
           npm stage publish
           echo "staged defade@$pkg (npm serves $live): approve it on npmjs.com, Staged Packages"
 
-      # The alias package that owns the `defade-mcp` command name — the name
+      # The alias package that owns the `defade-mcp` command name, the name
       # the README's Claude Desktop snippet and every announcement have told
       # people to run. Same idempotent shape, and it runs after the SDK
       # publish because it depends on that exact version line.
