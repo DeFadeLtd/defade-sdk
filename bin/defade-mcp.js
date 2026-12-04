@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 
-// Local MCP server (stdio transport) proxying to the hosted DeFade MCP
-// endpoint. For clients that only speak stdio — Claude Desktop config,
-// `claude mcp add defade -- npx -y defade-mcp`, inspectors — while the
+// Local MCP server (stdio transport) proxying to the hosted DEFADE MCP
+// endpoint. For clients that only speak stdio (Claude Desktop config,
+// `claude mcp add defade -- npx -y defade-mcp`, inspectors), while the
 // remote streamable-http endpoint stays the single implementation.
 //
 // The remote server is stateless and answers plain JSON per POST, so the
@@ -24,9 +24,9 @@ for (const a of process.argv.slice(2)) {
   if (m) apiKey = m[1];
   if (a === '--help' || a === '-h') {
     process.stderr.write(
-      'defade-mcp — stdio MCP server proxying to ' + ENDPOINT + '\n' +
+      'defade-mcp: stdio MCP server proxying to ' + ENDPOINT + '\n' +
       'usage: DEFADE_API_KEY=df_… defade-mcp   (or --api-key=df_…)\n' +
-      'Get a key at https://defade.org/developers — docs at https://defade.org/api-docs#mcp\n');
+      'Get a key at https://defade.org/developers. Docs at https://defade.org/api-docs#mcp\n');
     process.exit(0);
   }
 }
@@ -46,12 +46,12 @@ async function post(msg) {
 
 const backoff = () => new Promise((r) => setTimeout(r, 500));
 
-// stdout is the protocol channel, so diagnostics go to stderr — hosted
+// stdout is the protocol channel, so diagnostics go to stderr: hosted
 // runners surface stderr in their log views, which is where these lines
 // are read when a tool call fails in the wild.
 const log = (line) => process.stderr.write(`[defade-mcp v${VERSION}] ${line}\n`);
 
-// Every DeFade tool is read-only and idempotent, so retrying a message once
+// Every DEFADE tool is read-only and idempotent, so retrying a message once
 // is always safe. Hosted containers (Glama instances and the like) see
 // transient egress failures a laptop never does, and without the retry each
 // one surfaces to the assistant as a failed tool call.
@@ -113,6 +113,6 @@ process.stdin.on('data', (chunk) => {
       .finally(() => { pending--; maybeExit(); });
   }
 });
-// A closed stdin means the client is done SENDING — replies for requests
+// A closed stdin means the client is done SENDING: replies for requests
 // already in flight still have to go out before the process may exit.
 process.stdin.on('end', () => { stdinDone = true; maybeExit(); });

@@ -1,4 +1,4 @@
-# Runs the stdio MCP proxy (bin/defade-mcp.js) against the hosted DeFade
+# Runs the stdio MCP proxy (bin/defade-mcp.js) against the hosted DEFADE
 # endpoint. Pass DEFADE_API_KEY at run time; keyless containers still
 # handshake and list tools, which is all a directory health check needs.
 FROM node:22-slim

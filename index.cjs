@@ -1,10 +1,10 @@
 'use strict';
 
-// Thin client for the DeFade API (https://defade.org) — multi-chain memecoin
+// Thin client for the DEFADE API (https://defade.org): multi-chain memecoin
 // risk analysis. Zero dependencies; Node 18+ (global fetch).
 //
 // The hosted API is the product; this file only shapes requests. Endpoint
-// list, plans and limits are served live at https://api.defade.org/v1 —
+// list, plans and limits are served live at https://api.defade.org/v1;
 // call DeFade.discover() to read them rather than trusting anything baked
 // into an SDK release.
 
@@ -23,21 +23,21 @@ class DeFadeError extends Error {
 class DeFade {
   /**
    * @param {object} opts
-   * @param {string} opts.apiKey  DeFade API key (df_…) — https://defade.org/developers
+   * @param {string} opts.apiKey  DEFADE API key (df_…): https://defade.org/developers
    * @param {string} [opts.baseUrl]  Override the API origin (testing/proxies).
    * @param {number} [opts.timeoutMs]  Per-request timeout. Default 120000.
    * @param {typeof fetch} [opts.fetch]  Injectable fetch (testing).
    */
   constructor(opts = {}) {
     if (!opts.apiKey || typeof opts.apiKey !== 'string') {
-      throw new DeFadeError('apiKey is required — get one at https://defade.org/developers', 0, null);
+      throw new DeFadeError('apiKey is required. Get one at https://defade.org/developers', 0, null);
     }
     this.apiKey = opts.apiKey;
     this.baseUrl = (opts.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
     this.timeoutMs = opts.timeoutMs || DEFAULT_TIMEOUT_MS;
     this._fetch = opts.fetch || globalThis.fetch;
     if (!this._fetch) {
-      throw new DeFadeError('global fetch not found — Node 18+ required, or pass {fetch}', 0, null);
+      throw new DeFadeError('global fetch not found: Node 18+ required, or pass {fetch}', 0, null);
     }
   }
 
@@ -63,7 +63,7 @@ class DeFade {
     } catch (e) {
       throw new DeFadeError(
         e.name === 'AbortError'
-          ? `request timed out after ${this.timeoutMs}ms (full scans can be slow — raise timeoutMs)`
+          ? `request timed out after ${this.timeoutMs}ms (full scans can be slow: raise timeoutMs)`
           : `network error: ${e.message}`,
         0, null);
     } finally {
@@ -74,7 +74,7 @@ class DeFade {
     if (!res.ok) {
       const msg = (body && (body.error || body.message)) || `HTTP ${res.status}`;
       throw new DeFadeError(
-        res.status === 429 ? `${msg} — rate limited; check client.usage() for your plan's limits` : msg,
+        res.status === 429 ? `${msg}: rate limited; check client.usage() for your plan's limits` : msg,
         res.status, body);
     }
     return body;
@@ -94,11 +94,11 @@ class DeFade {
   /**
    * Full token analysis. NOTE: analyze() returns a SAFETY score (100 = clean).
    * rugScore() returns a rug pull PROBABILITY (100 = dangerous). The two
-   * scales point in opposite directions — do not mix them up.
+   * scales point in opposite directions. Do not mix them up.
    */
   analyze(mint, opts) { return this._token('analyze', mint, opts); }
 
-  /** Rug pull probability 0–100 — HIGHER IS MORE DANGEROUS (see analyze()). */
+  /** Rug pull probability 0-100: HIGHER IS MORE DANGEROUS (see analyze()). */
   rugScore(mint, opts) { return this._token('rug-score', mint, opts); }
 
   // --- token state --------------------------------------------------------
