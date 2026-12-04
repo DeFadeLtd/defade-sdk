@@ -2,11 +2,11 @@
 export type Chain = 'solana' | 'ethereum' | 'base' | 'bsc' | 'robinhood' | 'arc' | 'hyperevm' | 'monad' | 'elysium' | (string & {});
 
 export interface DeFadeOptions {
-  /** DeFade API key (df_…) — https://defade.org/developers */
+  /** DEFADE API key (df_…): https://defade.org/developers */
   apiKey: string;
   /** Override the API origin. Default: https://api.defade.org */
   baseUrl?: string;
-  /** Per-request timeout in ms. Default 120000 — full scans are not instant. */
+  /** Per-request timeout in ms. Default 120000: full scans are not instant. */
   timeoutMs?: number;
   /** Injectable fetch implementation (testing). */
   fetch?: typeof fetch;
@@ -38,22 +38,22 @@ export declare class DeFadeError extends Error {
 }
 
 /**
- * Thin client for the DeFade API. Responses are returned as parsed JSON
- * exactly as the API sends them — the API's own /v1 discovery document
+ * Thin client for the DEFADE API. Responses are returned as parsed JSON
+ * exactly as the API sends them; the API's own /v1 discovery document
  * (DeFade.discover()) is the source of truth for shapes and limits.
  */
 export declare class DeFade {
   constructor(opts: DeFadeOptions);
 
-  /** Raw GET against any /v1 path — escape hatch for endpoints newer than the SDK. */
+  /** Raw GET against any /v1 path: escape hatch for endpoints newer than the SDK. */
   get(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<any>;
 
   /**
    * Full token analysis. Returns a SAFETY score where 100 = clean.
-   * Opposite direction from rugScore() — do not mix the two scales.
+   * Opposite direction from rugScore(). Do not mix the two scales.
    */
   analyze(mint: string, opts?: TokenCallOptions): Promise<any>;
-  /** Rug pull probability 0–100 where HIGHER = MORE DANGEROUS. */
+  /** Rug pull probability 0-100 where HIGHER = MORE DANGEROUS. */
   rugScore(mint: string, opts?: TokenCallOptions): Promise<any>;
 
   /** Price, market data and OHLCV candles; `type: '1D'` returns up to a year of daily candles. */
