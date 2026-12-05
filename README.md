@@ -43,16 +43,18 @@ const eth = await client.holders('0x6982508145454ce325ddbe47a25d4ec3d2311933', {
 
 ## Endpoints
 
-All token methods take `(address, { chain? })` and return the API's parsed JSON. `tokenPrice` also takes `type`, the candle size, which sets how far back the window reaches: `'15m'` (default) ≈ 2.5 days, `'1H'` ≈ 10 days, `'4H'` ≈ 40 days, `'1D'` ≈ up to a year of daily candles.
+All token methods take `(address, { chain? })` and return the API's parsed JSON. `tokenPrice` also takes `type`, the candle size, which sets how far back the window reaches: `'15m'` (default) ≈ 2.5 days, `'1H'` ≈ 10 days, `'4H'` ≈ 40 days, `'1D'` ≈ up to a year of daily candles. `stressTest` also takes `size`, the buy to test in US dollars (default 500), and `trending` takes `category`: `'trending'` (default), `'new'` or `'gainers'`, and on Solana `'losers'`, `'traded'` or `'viewed'`.
 
 | Group | Methods |
 |---|---|
 | Scan & scores | `analyze`, `rugScore` |
 | Token state | `tokenPrice`, `holders`, `liquidity`, `socials` |
-| Launch forensics | `bundles`, `bundlesPro`, `historicalBundles`, `snipers`, `devTracker`, `feeFingerprint` |
-| Wallet networks | `insiderNetwork`, `fundingOrigin`, `fundingGraph`, `sybilCluster` |
+| Launch forensics | `bundles`, `bundlesPro`, `historicalBundles`, `snipers`, `devTracker`, `deployerReputation`, `feeFingerprint` |
+| Wallet networks | `insiderNetwork`, `fundingOrigin`, `fundingGraph`, `sybilCluster`, `freshWallets` |
 | Money flow | `whales`, `smartMoney`, `copyTraders`, `kol` |
-| Cross-token | `holderOverlap(mints[])`, `trending` |
+| Trader tools | `exitPlaybook`, `insiderPressure`, `stressTest` |
+| Wallets | `walletReputation(wallet, { chain? })`: one wallet's record across every token DEFADE has scanned |
+| Cross-token | `holderOverlap(mints[])`, `walletOverlap(mints[])`, `trending({ chain?, category? })` |
 | Account | `usage` |
 | Escape hatch | `get(path, params)`: any `/v1` path |
 
