@@ -131,6 +131,38 @@ class DeFade {
   sybilCluster(mint, opts) { return this._token('sybil-cluster', mint, opts); }
   feeFingerprint(mint, opts) { return this._token('fee-fingerprint', mint, opts); }
   kol(mint, opts) { return this._token('kol', mint, opts); }
+  /** The token's deployer: its age, its earlier launches and how they ended. */
+  deployerReputation(mint, opts) { return this._token('deployer-reputation', mint, opts); }
+  /** Holders whose wallets were made shortly before or after the launch. */
+  freshWallets(mint, opts) { return this._token('fresh-wallets', mint, opts); }
+
+  // --- trader tools -------------------------------------------------------
+
+  /** How the insiders could exit: who holds what, and what a sale would do to the price. */
+  exitPlaybook(mint, opts) { return this._token('exit-playbook', mint, opts); }
+  /** What the bundles and snipers paid, against today's market cap. */
+  insiderPressure(mint, opts) { return this._token('insider-pressure', mint, opts); }
+  /**
+   * A buy of `size` US dollars (default 500, from 1 to 10,000,000), sold
+   * after each insider group sells first: what it would get back.
+   */
+  stressTest(mint, opts) {
+    const size = opts && opts.size !== undefined && opts.size !== null ? { size: opts.size } : undefined;
+    return this._token('stress-test', mint, opts, size);
+  }
+
+  // --- wallets ------------------------------------------------------------
+
+  /**
+   * One wallet's record across every token DEFADE has scanned: the roles it
+   * was seen in (bundler, sniper, insider, fresh), the tokens it deployed and
+   * how many rugged. A 0x wallet needs `chain`: each EVM chain keeps its own.
+   */
+  walletReputation(wallet, opts) {
+    if (!wallet) return Promise.reject(new DeFadeError('walletReputation: wallet address is required', 0, null));
+    return this.get(`/v1/wallet-reputation/${encodeURIComponent(wallet)}`,
+      opts && opts.chain ? { chain: opts.chain } : undefined);
+  }
 
   // --- cross-token + account ----------------------------------------------
 
@@ -144,7 +176,26 @@ class DeFade {
     return this.get('/v1/holder-overlap', params);
   }
 
-  trending(opts) { return this.get('/v1/trending', opts && opts.chain ? { chain: opts.chain } : undefined); }
+  /** Wallets that hold 2 or more of the tokens (2 to 3 addresses). @param {string[]} mints */
+  walletOverlap(mints, opts) {
+    if (!Array.isArray(mints) || mints.length < 2) {
+      return Promise.reject(new DeFadeError('walletOverlap: pass an array of 2 or 3 token addresses', 0, null));
+    }
+    const params = { mints: mints.join(',') };
+    if (opts && opts.chain) params.chain = opts.chain;
+    return this.get('/v1/wallet-overlap', params);
+  }
+
+  /**
+   * Trending tokens on a chain. `category`: trending (default), new, gainers;
+   * on Solana also losers, traded and viewed. Market data only: no verdict.
+   */
+  trending(opts) {
+    const params = {};
+    if (opts && opts.chain) params.chain = opts.chain;
+    if (opts && opts.category) params.category = opts.category;
+    return this.get('/v1/trending', Object.keys(params).length ? params : undefined);
+  }
 
   /** Remaining units, rate limits and plan for this key. Free to call. */
   usage() { return this.get('/v1/usage'); }

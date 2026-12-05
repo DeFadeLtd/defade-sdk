@@ -29,6 +29,27 @@ export interface TokenPriceOptions extends TokenCallOptions {
   type?: PriceTimeframe;
 }
 
+export interface StressTestOptions extends TokenCallOptions {
+  /** The buy to test, in US dollars: 1 to 10,000,000. Default 500. */
+  size?: number;
+}
+
+/**
+ * List for trending(). Every chain takes trending, new and gainers;
+ * Solana also takes losers, traded (most volume) and viewed (most scanned on DEFADE).
+ */
+export type TrendingCategory = 'trending' | 'new' | 'gainers' | 'losers' | 'traded' | 'viewed';
+
+export interface TrendingOptions extends TokenCallOptions {
+  /** Which list. Default: trending. */
+  category?: TrendingCategory;
+}
+
+export interface WalletCallOptions {
+  /** Whose record to read. Required for a 0x wallet: each EVM chain keeps its own. */
+  chain?: Chain;
+}
+
 export declare class DeFadeError extends Error {
   name: 'DeFadeError';
   /** HTTP status, or 0 for network/timeout/client-side failures. */
@@ -76,10 +97,27 @@ export declare class DeFade {
   sybilCluster(mint: string, opts?: TokenCallOptions): Promise<any>;
   feeFingerprint(mint: string, opts?: TokenCallOptions): Promise<any>;
   kol(mint: string, opts?: TokenCallOptions): Promise<any>;
+  /** The token's deployer: its age, its earlier launches and how they ended. */
+  deployerReputation(mint: string, opts?: TokenCallOptions): Promise<any>;
+  /** Holders whose wallets were made shortly before or after the launch. */
+  freshWallets(mint: string, opts?: TokenCallOptions): Promise<any>;
+
+  /** How the insiders could exit: who holds what, and what a sale would do to the price. */
+  exitPlaybook(mint: string, opts?: TokenCallOptions): Promise<any>;
+  /** What the bundles and snipers paid, against today's market cap. */
+  insiderPressure(mint: string, opts?: TokenCallOptions): Promise<any>;
+  /** A buy of `size` dollars (default 500), sold after each insider group sells first. */
+  stressTest(mint: string, opts?: StressTestOptions): Promise<any>;
+
+  /** One wallet's record across every token DEFADE has scanned. Takes a wallet, never a token. */
+  walletReputation(wallet: string, opts?: WalletCallOptions): Promise<any>;
 
   /** Shared holders across 2 or more tokens. */
   holderOverlap(mints: string[], opts?: TokenCallOptions): Promise<any>;
-  trending(opts?: TokenCallOptions): Promise<any>;
+  /** Wallets that hold 2 or more of the tokens (2 to 3 addresses). */
+  walletOverlap(mints: string[], opts?: TokenCallOptions): Promise<any>;
+  /** Trending tokens, new launches or gainers on a chain. Market data only: no verdict. */
+  trending(opts?: TrendingOptions): Promise<any>;
   /** Remaining units, rate limits and plan for this key. */
   usage(): Promise<any>;
 
