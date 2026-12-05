@@ -2,6 +2,10 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.4.4 (2026-12-05)
+
+- The hosted MCP server's tool descriptions are clearer about their arguments. Each one now says where an argument's value comes from and which inputs the tool sets itself, and no longer repeats what the input schema already says. The holder and wallet-link tools now open with the question each one answers. As in 0.4.3, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
+
 ## 0.4.3 (2026-12-05)
 
 - This changelog.
