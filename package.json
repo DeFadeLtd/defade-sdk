@@ -13,7 +13,7 @@
     "url": "https://github.com/DeFadeLtd/defade-sdk/issues"
   },
   "bin": {
-    "defade-mcp": "./bin/defade-mcp.js"
+    "defade-mcp": "bin/defade-mcp.js"
   },
   "main": "./index.cjs",
   "types": "./index.d.ts",

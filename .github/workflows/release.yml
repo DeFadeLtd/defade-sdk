@@ -10,10 +10,13 @@ on:
   # gh release create makes the tag itself when it doesn't exist yet.
   workflow_dispatch:
     inputs:
+      # No default: a default (it read v0.2.0) is what a run gets when the
+      # box is left alone, and on 2026-12-05 that run found v0.2.0 released
+      # and made nothing. The check below refuses a tag package.json does
+      # not name.
       tag:
-        description: 'Tag to release (created at main if missing)'
+        description: 'Tag to release, v plus the version in package.json (for example v0.3.1); created at main if missing'
         required: true
-        default: 'v0.2.0'
 
 permissions:
   contents: write
@@ -39,6 +42,15 @@ jobs:
         with:
           node-version: '24'
       - run: npm install -g npm@11.21.3 && npm --version
+      - name: The tag names the version package.json carries
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          pkg=$(node -p "require('./package.json').version")
+          alias=$(node -p "require('./packages/defade-mcp/package.json').version")
+          [ "$TAG" = "v$pkg" ] || { echo "::error::Tag $TAG does not match package.json ($pkg): run again with v$pkg"; exit 1; }
+          [ "$alias" = "$pkg" ] || { echo "::error::defade-mcp is $alias and defade is $pkg: they release together"; exit 1; }
+          echo "Releasing $TAG"
       - name: Create GitHub Release for the tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -61,7 +73,17 @@ jobs:
           live=$(npm view defade version 2>/dev/null || echo none)
           [ "$live" = "$pkg" ] && { echo "npm already serves defade@$pkg"; exit 0; }
           node --test test/*.test.js
-          npm stage publish
+          # npm prints why a trusted publish was refused only at verbose
+          # level (its OIDC exchange is optional and fails quietly, then the
+          # publish reads ENEEDAUTH); keep the oidc lines in the log.
+          log="$RUNNER_TEMP/npm-stage.log"
+          if ! npm stage publish --loglevel verbose >"$log" 2>&1; then
+            grep -vE '^npm (verb|http|sill|timing) ' "$log"
+            echo "::error::npm refused the stage; its sign-in said:"
+            grep -E 'oidc' "$log" || echo "(no oidc line: the job never asked GitHub for an id token)"
+            exit 1
+          fi
+          grep -vE '^npm (verb|http|sill|timing) ' "$log"
           echo "staged defade@$pkg (npm serves $live): approve it on npmjs.com, Staged Packages"
 
       # The alias package that owns the `defade-mcp` command name, the name
@@ -74,5 +96,15 @@ jobs:
           pkg=$(node -p "require('./package.json').version")
           live=$(npm view defade-mcp version 2>/dev/null || echo none)
           [ "$live" = "$pkg" ] && { echo "npm already serves defade-mcp@$pkg"; exit 0; }
-          npm stage publish
+          # npm prints why a trusted publish was refused only at verbose
+          # level (its OIDC exchange is optional and fails quietly, then the
+          # publish reads ENEEDAUTH); keep the oidc lines in the log.
+          log="$RUNNER_TEMP/npm-stage.log"
+          if ! npm stage publish --loglevel verbose >"$log" 2>&1; then
+            grep -vE '^npm (verb|http|sill|timing) ' "$log"
+            echo "::error::npm refused the stage; its sign-in said:"
+            grep -E 'oidc' "$log" || echo "(no oidc line: the job never asked GitHub for an id token)"
+            exit 1
+          fi
+          grep -vE '^npm (verb|http|sill|timing) ' "$log"
           echo "staged defade-mcp@$pkg (npm serves $live): approve it after defade@$pkg"
