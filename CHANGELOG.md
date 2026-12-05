@@ -1,0 +1,33 @@
+# Changelog
+
+Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
+
+## 0.4.3 (2026-12-05)
+
+- This changelog.
+- The hosted MCP server's tool descriptions now say which keys reach each tool, its rate limits by plan, how long an answer is kept and where an argument's value comes from. api.defade.org serves them, so every version of `defade-mcp` lists them.
+
+## 0.4.2 (2026-12-05)
+
+- `defade-mcp` writes a reply longer than 64 KB whole before it exits. A client that closed stdin straight after its requests got `tools/list` cut at 65,536 bytes.
+
+## 0.4.1 (2026-12-05)
+
+- The README says which MCP tools take arguments other than a token address: `get_trending`, `get_wallet_reputation` and `get_usage`.
+
+## 0.4.0 (2026-12-05)
+
+- Seven API endpoints the SDK lacked: `deployerReputation`, `freshWallets`, `exitPlaybook`, `insiderPressure`, `stressTest`, `walletReputation` and `walletOverlap`.
+- `trending()` takes a `category`.
+
+## 0.3.1 (2026-12-05)
+
+- The name is spelled DEFADE everywhere a reader sees it.
+- A contributing guide, a security policy, a code of conduct and issue forms.
+- The release workflow refuses a tag that `package.json` does not name, and says why npm refused a stage.
+
+## 0.3.0 (2026-09-10)
+
+- `defade-mcp` is published as its own package, so the documented `npx -y defade-mcp` command resolves.
+
+Earlier versions are listed on the [releases page](https://github.com/DeFadeLtd/defade-sdk/releases).
