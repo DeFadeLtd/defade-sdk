@@ -2,6 +2,10 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.5.1 (2026-12-05)
+
+- The hosted MCP server's tool descriptions are shorter: thirteen of the fifteen keep their facts (cache times, result states, which keys reach them, cost) and no longer repeat what the input schema says. The advice to ask which chain a bare 0x address is on moved to the server's instructions. As before, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
+
 ## 0.5.0 (2026-12-05)
 
 - The hosted MCP server lists 15 tools: `get_trending` and `get_token_price` left it. Their REST endpoints, and the SDK's `trending()` and `tokenPrice()`, are unchanged. As before, api.defade.org serves the tool list, so every version of `defade-mcp` lists the 15.
