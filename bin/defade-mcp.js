@@ -86,7 +86,17 @@ log(`started, proxying to ${ENDPOINT} (key: ${apiKey ? 'set' : 'none'})`);
 let buffer = '';
 let pending = 0;
 let stdinDone = false;
-function maybeExit() { if (stdinDone && pending === 0) process.exit(0); }
+// process.exit() drops what stdout has not handed to the pipe yet. A reply
+// longer than the pipe's 64 KB was cut at 65,536 bytes when the client
+// closed stdin straight after its requests: tools/list passed that size on
+// 2026-12-05. An empty write's callback runs once every write queued before
+// it has gone out, so the process exits after the last byte.
+let exiting = false;
+function maybeExit() {
+  if (exiting || !stdinDone || pending !== 0) return;
+  exiting = true;
+  process.stdout.write('', () => process.exit(0));
+}
 process.stdin.setEncoding('utf8');
 process.stdin.on('data', (chunk) => {
   buffer += chunk;
