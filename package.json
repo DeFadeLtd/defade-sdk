@@ -1,6 +1,6 @@
 {
   "name": "defade",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Official SDK for the DEFADE API: rug pull risk scores and on-chain forensics (bundles, funding traces, deployer history) for tokens on Solana, Ethereum, Base, BSC, Robinhood Chain, Arc, Hyperliquid, Monad and Elysium.",
   "license": "MIT",
   "author": "DEFADE Ltd (https://defade.org)",
@@ -28,6 +28,7 @@
   "files": [
     "bin/defade-mcp.js",
     "index.cjs",
+    "CHANGELOG.md",
     "index.mjs",
     "index.d.ts",
     "README.md",
