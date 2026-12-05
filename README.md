@@ -94,7 +94,7 @@ Add it to **Claude Code**:
 claude mcp add --transport http defade "https://api.defade.org/mcp?api_key=YOUR_KEY"
 ```
 
-In **Claude** or **ChatGPT**, add a custom connector with the URL above. Tool calls are metered against your key exactly like REST calls. The token tools take an `address` and an optional `chain`; `get_token_price` also takes an optional `timeframe` (`1m` … `1D`), so `1D` answers peak, drawdown and price-history questions with up to a year of daily candles. Three tools take other arguments: `get_trending` takes a `chain` and a `category` (`trending`, `new` or `gainers`, and on Solana also `losers`, `traded` or `viewed`), `get_wallet_reputation` takes a `wallet` and the `chain` whose record to read, and `get_usage` takes none. Full instructions: [defade.org/api-docs#mcp](https://defade.org/api-docs#mcp).
+In **Claude** or **ChatGPT**, add a custom connector with the URL above. Tool calls are metered against your key exactly like REST calls. The token tools take an `address` and an optional `chain`. Two tools take other arguments: `get_wallet_reputation` takes a `wallet` and the `chain` whose record to read, and `get_usage` takes none. Price history and trending lists are REST only: `tokenPrice()` and `trending()` in the SDK. Full instructions: [defade.org/api-docs#mcp](https://defade.org/api-docs#mcp).
 
 ### stdio transport (Claude Desktop, local clients)
 
