@@ -2,6 +2,10 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.4.6 (2026-12-05)
+
+- The hosted MCP server's `get_trending` says how each list is ordered and how long it is cached (3 minutes on Solana, 5 on an EVM chain), and its `viewed` category is described as the tokens with the most paid promotion on the market feed. `get_holders` says how long a holder answer is cached. As before, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
+
 ## 0.4.5 (2026-12-05)
 
 - The hosted MCP server lets the Pro connector key use `get_trending` and `get_wallet_reputation`; until now it refused that key on both. Through that key a trending list costs no scan, and a wallet's record costs one scan per wallet per day.
