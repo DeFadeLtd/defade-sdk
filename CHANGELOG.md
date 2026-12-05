@@ -2,6 +2,11 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.4.5 (2026-12-05)
+
+- The hosted MCP server lets the Pro connector key use `get_trending` and `get_wallet_reputation`; until now it refused that key on both. Through that key a trending list costs no scan, and a wallet's record costs one scan per wallet per day.
+- Each tool's description says which keys reach it: of the connector's tools, the 7-day trial key reaches only the scan, the rug score, holders, price and trending, and an older Starter key is refused by the wallet reputation, funding sources and fee fingerprint tools.
+
 ## 0.4.4 (2026-12-05)
 
 - The hosted MCP server's tool descriptions are clearer about their arguments. Each one now says where an argument's value comes from and which inputs the tool sets itself, and no longer repeats what the input schema already says. The holder and wallet-link tools now open with the question each one answers. As in 0.4.3, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
