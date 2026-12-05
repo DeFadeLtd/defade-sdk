@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: API documentation
+    url: https://defade.org/api-docs
+    about: Every endpoint, plan and MCP tool, and how units are counted.
+  - name: Report a vulnerability
+    url: https://github.com/DeFadeLtd/defade-sdk/blob/main/SECURITY.md
+    about: Security problems go to info@defade.org, never to a public issue.
