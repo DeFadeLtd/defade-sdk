@@ -33,7 +33,7 @@ class DeFade {
       throw new DeFadeError('apiKey is required. Get one at https://defade.org/developers', 0, null);
     }
     this.apiKey = opts.apiKey;
-    this.baseUrl = (opts.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '');
+    this.baseUrl = trimSlashes(opts.baseUrl || DEFAULT_BASE_URL);
     this.timeoutMs = opts.timeoutMs || DEFAULT_TIMEOUT_MS;
     this._fetch = opts.fetch || globalThis.fetch;
     if (!this._fetch) {
@@ -205,10 +205,19 @@ class DeFade {
    * MCP connector details. No API key required.
    */
   static async discover(baseUrl) {
-    const res = await fetch((baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, '') + '/v1');
+    const res = await fetch(trimSlashes(baseUrl || DEFAULT_BASE_URL) + '/v1');
     if (!res.ok) throw new DeFadeError(`discovery failed: HTTP ${res.status}`, res.status, null);
     return res.json();
   }
+}
+
+// Drops the trailing slashes of a base URL. A loop, not /\/+$/: that pattern
+// backtracks quadratically on a long run of slashes, which code scanning
+// flags as a polynomial regular expression.
+function trimSlashes(url) {
+  let end = url.length;
+  while (end > 0 && url.charCodeAt(end - 1) === 47) end--;
+  return url.slice(0, end);
 }
 
 module.exports = { DeFade, DeFadeError };
