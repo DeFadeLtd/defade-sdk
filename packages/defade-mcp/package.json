@@ -1,6 +1,6 @@
 {
   "name": "defade-mcp",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Runs the DEFADE MCP stdio server. Thin alias for the `defade` package, which carries the implementation: `npx defade-mcp` and `npx -p defade defade-mcp` are equivalent.",
   "license": "MIT",
   "author": "DEFADE Ltd (https://defade.org)",
@@ -17,7 +17,7 @@
     "defade-mcp": "bin/defade-mcp.js"
   },
   "dependencies": {
-    "defade": "^0.5.2"
+    "defade": "^0.5.3"
   },
   "files": [
     "bin/defade-mcp.js",

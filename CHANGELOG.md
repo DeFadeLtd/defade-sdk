@@ -2,6 +2,11 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.5.3 (2026-12-06)
+
+- The client trims a base URL's trailing slashes with a loop, not a regular expression that backtracks on a long run of slashes; the result is the same on every input.
+- Six of the hosted MCP server's tool descriptions (`get_token_scan`, `get_holders`, `get_liquidity`, `get_lookalike_clusters`, `get_dev_tracker`, `get_wallet_reputation`) say what their address must be and which arguments do not exist, without repeating the input schema. As before, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
+
 ## 0.5.2 (2026-12-05)
 
 - Six of the hosted MCP server's tool descriptions go back to their 0.5.0 text (`get_token_scan`, `get_holders`, `get_whales`, `get_liquidity`, `get_funding_sources`, `get_lookalike_clusters`); the other seven keep the shorter 0.5.1 text. As before, api.defade.org serves the descriptions, so every version of `defade-mcp` lists them.
