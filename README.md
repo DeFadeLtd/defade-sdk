@@ -121,7 +121,7 @@ Keyless runs still handshake and list tools; scan tools then reply with instruct
 ## Links
 
 - [API docs](https://defade.org/api-docs) · [get a key](https://defade.org/developers) · [live API self-description](https://api.defade.org/v1)
-- [The State of Solana Rugs, 2026](https://defade.org/blog/state-of-solana-rugs-2026): what 18,884 flagged tokens reveal
+- [The State of Solana Rugs, 2026](https://defade.org/blog/state-of-solana-rugs-2026): a data report over the DEFADE rug database
 - [Why tokens with perfect safety scores still rug](https://defade.org/blog/why-tokens-with-good-scores-still-rug)
 - [defade.org](https://defade.org): the web scanner (free tier, no key needed)
 - [Contributing](CONTRIBUTING.md) · [security policy](SECURITY.md) · [code of conduct](CODE_OF_CONDUCT.md)
