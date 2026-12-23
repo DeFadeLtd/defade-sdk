@@ -28,6 +28,10 @@ streamable HTTP directly:
 https://api.defade.org/mcp?api_key=YOUR_KEY
 ```
 
+The server takes an API key on the Starter plan and up, or the free 7-day
+trial key. A Lite key bought since 9 December 2026 and a pay-as-you-go key
+work on the REST API only.
+
 Keys: [defade.org/developers](https://defade.org/developers) ·
 Docs: [defade.org/api-docs#mcp](https://defade.org/api-docs#mcp)
 

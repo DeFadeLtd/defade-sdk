@@ -2,6 +2,11 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.5.4 (2026-12-23)
+
+- The README says which plans the MCP server takes a key on (Starter and up, and the free 7-day trial key; a Lite key bought since 9 December 2026 and a pay-as-you-go key work on the REST API only), that `rugScore` and `stressTest` cost 5 units, and that the API has a free trial key where it said a free tier. Its rug report link names the report, not an old count.
+- The types' comments say that every plan on sale covers every chain, and what `trending()`'s `viewed` list is ordered by. No code changed.
+
 ## 0.5.3 (2026-12-06)
 
 - The client trims a base URL's trailing slashes with a loop, not a regular expression that backtracks on a long run of slashes; the result is the same on every input.
