@@ -13,7 +13,7 @@ export interface DeFadeOptions {
 }
 
 export interface TokenCallOptions {
-  /** Target chain. EVM chains require an All-Chains API plan. */
+  /** Target chain. Every plan on sale covers every chain. */
   chain?: Chain;
 }
 
@@ -36,7 +36,7 @@ export interface StressTestOptions extends TokenCallOptions {
 
 /**
  * List for trending(). Every chain takes trending, new and gainers;
- * Solana also takes losers, traded (most volume) and viewed (most scanned on DEFADE).
+ * Solana also takes losers, traded (most volume) and viewed (most paid promotion on the market feed).
  */
 export type TrendingCategory = 'trending' | 'new' | 'gainers' | 'losers' | 'traded' | 'viewed';
 

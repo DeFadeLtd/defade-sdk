@@ -62,7 +62,7 @@ The API describes itself at [`GET https://api.defade.org/v1`](https://api.defade
 
 ## Chains
 
-`solana` (default), `ethereum`, `base`, `bsc`, `robinhood`, `arc`, `hyperevm` (Hyperliquid), `monad`, `elysium`. Pass `{ chain: 'base' }` on any token method. Every plan covers every chain; a few EVM modules that walk funding graphs cost more units than a standard request; [the discovery document](https://api.defade.org/v1) lists which, and [defade.org/developers](https://defade.org/developers) has current pricing.
+`solana` (default), `ethereum`, `base`, `bsc`, `robinhood`, `arc`, `hyperevm` (Hyperliquid), `monad`, `elysium`. Pass `{ chain: 'base' }` on any token method. Every plan covers every chain; the calls that run most of a scan (`rugScore` and `stressTest`) and a few EVM modules that walk funding graphs cost 5 units where a standard request costs 1; [the discovery document](https://api.defade.org/v1) lists which, and [defade.org/developers](https://defade.org/developers) has current pricing.
 
 ## Errors
 
@@ -86,6 +86,7 @@ The same API is exposed as a remote [MCP](https://modelcontextprotocol.io) serve
 
 - **URL:** `https://api.defade.org/mcp` (transport: `streamable-http`)
 - **Auth:** `x-api-key` header, or `?api_key=YOUR_KEY` for clients that can't set headers
+- **Plans:** Starter and up, and the free 7-day trial key. A Lite key bought since 9 December 2026 and a pay-as-you-go key work on the REST API only
 - **Registry:** published as [`org.defade/defade`](https://registry.modelcontextprotocol.io/v0/servers?search=defade) in the official MCP Registry
 
 Add it to **Claude Code**:
@@ -128,4 +129,4 @@ Keyless runs still handshake and list tools; scan tools then reply with instruct
 
 ## License
 
-MIT © DEFADE Ltd. This SDK is open source; the DEFADE API it talks to is a hosted commercial service with a free tier.
+MIT © DEFADE Ltd. This SDK is open source; the DEFADE API it talks to is a hosted commercial service, with a free 7-day trial key on request.
