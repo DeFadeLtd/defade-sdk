@@ -2,6 +2,10 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.5.5 (2026-12-30)
+
+- Ink joins the chains: `{ chain: 'ink' }` on any token method. The client already passed any chain name through, so only the types and the README changed.
+
 ## 0.5.4 (2026-12-23)
 
 - The README says which plans the MCP server takes a key on (Starter and up, and the free 7-day trial key; a Lite key bought since 9 December 2026 and a pay-as-you-go key work on the REST API only), that `rugScore` and `stressTest` cost 5 units, and that the API has a free trial key where it said a free tier. Its rug report link names the report, not an old count.
