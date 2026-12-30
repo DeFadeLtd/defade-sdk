@@ -1,5 +1,5 @@
 /** Chain id accepted by every token endpoint. Omitted means "solana". */
-export type Chain = 'solana' | 'ethereum' | 'base' | 'bsc' | 'robinhood' | 'arc' | 'hyperevm' | 'monad' | 'elysium' | (string & {});
+export type Chain = 'solana' | 'ethereum' | 'base' | 'bsc' | 'robinhood' | 'arc' | 'hyperevm' | 'monad' | 'elysium' | 'ink' | (string & {});
 
 export interface DeFadeOptions {
   /** DEFADE API key (df_…): https://defade.org/developers */
