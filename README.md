@@ -24,9 +24,9 @@ Get an API key at **[defade.org/developers](https://defade.org/developers)** (ke
 ## Quickstart
 
 ```js
-import DeFade from 'defade';
+import DEFADE from 'defade';
 
-const client = new DeFade({ apiKey: process.env.DEFADE_API_KEY });
+const client = new DEFADE({ apiKey: process.env.DEFADE_API_KEY });
 
 // Full multi-module scan: returns a SAFETY score (100 = clean)
 const scan = await client.analyze('6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN');
@@ -58,7 +58,7 @@ All token methods take `(address, { chain? })` and return the API's parsed JSON.
 | Account | `usage` |
 | Escape hatch | `get(path, params)`: any `/v1` path |
 
-The API describes itself at [`GET https://api.defade.org/v1`](https://api.defade.org/v1): endpoint list, plans, unit costs, rate limits and supported chains, always current. From code: `await DeFade.discover()`.
+The API describes itself at [`GET https://api.defade.org/v1`](https://api.defade.org/v1): endpoint list, plans, unit costs, rate limits and supported chains, always current. From code: `await DEFADE.discover()`.
 
 ## Chains
 
@@ -69,7 +69,7 @@ The API describes itself at [`GET https://api.defade.org/v1`](https://api.defade
 Every failure throws `DeFadeError` with `.status` (HTTP status, `0` for network/timeout) and `.body` (the API's error JSON when present). Rate-limited calls throw with status `429`; `client.usage()` shows your remaining units and limits. Full scans can take tens of seconds on fresh tokens. The default timeout is 120s, configurable via `timeoutMs`.
 
 ```js
-import DeFade, { DeFadeError } from 'defade';
+import DEFADE, { DeFadeError } from 'defade';
 
 try {
   await client.analyze(mint);
