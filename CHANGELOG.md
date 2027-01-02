@@ -2,6 +2,11 @@
 
 Every release of `defade` and its `defade-mcp` alias, newest first. Both packages are published together, at the same version.
 
+## 0.5.6 (2027-01-02)
+
+- The README and the example write the client as `new DEFADE(...)`, as the API docs do. The package's main export is the same class, so code that names it `DeFade` keeps working. No code changed.
+- The licence's years read 2026-2027.
+
 ## 0.5.5 (2026-12-30)
 
 - Ink joins the chains: `{ chain: 'ink' }` on any token method. The client already passed any chain name through, so only the types and the README changed.
